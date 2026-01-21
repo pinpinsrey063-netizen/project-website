@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pin's Portfolio</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+         :root {
+            --primary: #4CAF50;
+            --secondary: #00c3ff;
+            --dark: #222;
+            --light: #f9fafb;
+            --text: #374151;
+            --radius: 12px;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.9)), url('download (83).jpg');
+            background-size: cover;
+            background-attachment: fixed;
+            color: var(--text);
+            line-height: 1.6;
+            padding-top: 70px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 0 16px;
+        }
+        
+        .section {
+            min-height: 100vh;
+            padding: 100px 0 60px;
+            display: flex;
+            align-items: center;
+        }
+        /* Navbar */
+        
+        .navbar {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+        
+        .nav-link {
+            font-weight: 500;
+            margin: 0 8px;
+            transition: color 0.3s;
+        }
+        
+        .nav-link:hover {
+            color: var(--secondary) !important;
+        }
+        /* Hero Section */
+        
+        .hero {
+            width: 100%;
+            max-width: 900px;
+            margin: auto;
+            padding: 40px 0;
+            text-align: center;
+        }
+        
+        .hero img {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            border: 5px solid var(--primary);
+            margin: 30px auto;
+            object-fit: cover;
+            box-shadow: var(--shadow);
+        }
+        
+        .hero h3 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--dark);
+        }
+        
+        .hero content {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            text-align: justify;
+        }
+        /* About Section */
+        
+        h2 {
+            text-align: center;
+            margin: 40px 0;
+            color: var(--dark);
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: var(--primary);
+        }
+        /* Skills Section */
+        
+        .skills-section {
+            padding: 80px 0;
+            background-color: rgba(255, 255, 255, 0.8);
+            border-radius: var(--radius);
+            margin: 40px 0;
+        }
+        
+        .skills-section h2 {
+            margin-bottom: 40px;
+        }
+        
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .skill {
+            padding: 12px 25px;
+            background: #fff;
+            border-radius: 30px;
+            border: 2px solid var(--primary);
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+        
+        .skill:hover {
+            background: var(--primary);
+            color: #fff;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+        }
+        /* Timeline */
+        
+        .timeline {
+            position: relative;
+            padding: 60px 0;
+        }
+        
+        .timeline::before {
+            content: "";
+            position: absolute;
+            left: 50%;
+            top: 0;
+            width: 4px;
+            height: 100%;
+            background: #dee2e6;
+            transform: translateX(-50%);
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 60px;
+        }
+        
+        .timeline-icon {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            transform: translate(-50%, -50%);
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            z-index: 2;
+            box-shadow: 0 0 0 8px #fff;
+        }
+        
+        .timeline-card {
+            background: #fff;
+            padding: 25px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            border-left: 4px solid var(--primary);
+        }
+        
+        .timeline-card h5 {
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        /* Project Section */
+        
+        .project-card {
+            background: #fff;
+            padding: 30px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            margin: 40px 0;
+            transition: transform 0.3s;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .project-card img {
+            border-radius: var(--radius);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            height: auto;
+        }
+        /* Contact Form */
+        
+        .contact-card {
+            background: #fff;
+            padding: 40px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            margin: 40px auto;
+            max-width: 700px;
+        }
+        
+        .contact-card h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: var(--dark);
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        .form-input,
+        .form-textarea {
+            width: 100%;
+            padding: 14px;
+            border-radius: 10px;
+            border: 2px solid #e5e7eb;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+        
+        .form-input:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        
+        .form-textarea {
+            min-height: 180px;
+            resize: vertical;
+        }
+        
+        .submit-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 30px auto 0;
+            padding: 14px 40px;
+            border: none;
+            border-radius: 10px;
+            background: var(--dark);
+            color: #fff;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            gap: 10px;
+        }
+        
+        .submit-btn:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .required {
+            color: #e63946;
+        }
+        /* Footer */
+        
+        footer {
+            background: var(--dark);
+            color: #fff;
+            text-align: center;
+            padding: 30px;
+            margin-top: 60px;
+        }
+        /* Responsive */
+        
+        @media (max-width: 768px) {
+            .timeline::before {
+                left: 20px;
+            }
+            .timeline-icon {
+                left: 20px;
+            }
+            .section {
+                padding: 80px 0 40px;
+            }
+            .hero h3 {
+                font-size: 2rem;
+            }
+            .contact-card {
+                padding: 25px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .skills-section h2 {
+                font-size: 1.8rem;
+            }
+            .skill {
+                padding: 10px 20px;
+                font-size: 14px;
+            }
+            .hero img {
+                width: 150px;
+                height: 150px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar fixed-top navbar-expand-md navbar-success bg-success">
+        <div class="container">
+            <a href="#" class="navbar-brand">PIN</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#collapsemenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="collapsemenu">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a href="#home" class="nav-link text-white">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#about" class="nav-link text-white">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#skills" class="nav-link text-white">Skills</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#experience" class="nav-link text-white">Experience</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#project" class="nav-link text-white">Project</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#contact" class="nav-link text-white">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div id="home" class="section">
+        <div class="hero">
+            <img src="Beige and Blue Floral Wedding Logo.png" alt="Profile Logo">
+            <h3><strong>Hello! I'm PIN.</strong></h3>
+            <content>
+                I am a third year student of computer science engineering at Royal University of Phnom Penh. I'm passionate about development, creating new things, and exploring real-world needs around me that are connected to the skills I am learning.
+            </content>
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <div id="about" class="container py-5">
+        <h2><strong><i>About Me</i></strong></h2>
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <p class="lead">
+                    I am a third-year student majoring in Computer Science. Studying this field has helped me gain a solid understanding of technology, especially its development and the many benefits it brings to human life. Over the past three years, I have realized that
+                    this major truly aligns with my goals and dreams that I have had since childhood.
+                </p>
+                <p>
+                    I have been interested in technology since I was young, even at a time when technology was not as advanced as it is today. My first inspiration came from watching my older brother build a small motor for a toy. It looked fascinating, and I began to wonder
+                    how it worked. That curiosity encouraged me to explore and learn more about how technology functions.
+                </p>
+                <p>
+                    In addition, I was curious about many other things, such as how televisions work, where the internet comes from, and how it can be used so effectively. When I saw robots that could operate automatically and assist humans in various tasks, my interest
+                    in technology grew even stronger. From that moment on, I was determined to study a field related to technology and to gain deeper knowledge and understanding of it.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Skills Section -->
+    <div id="skills" class="skills-section">
+        <div class="container">
+            <h2>Skills</h2>
+            <div class="skills-container">
+                <span class="skill">C</span>
+                <span class="skill">C++</span>
+                <span class="skill">C#</span>
+                <span class="skill">Java</span>
+                <span class="skill">HTML</span>
+                <span class="skill">CSS</span>
+                <span class="skill">JavaScript</span>
+                <span class="skill">Bootstrap</span>
+                <span class="skill">Problem Solving</span>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Experience Section -->
+    <div id="experience" class="container py-5">
+        <h2 class="text-center mb-5">My Experience</h2>
+        <div class="timeline">
+            <!-- Experience 1 -->
+            <div class="row timeline-item">
+                <div class="col-md-6 text-md-end pe-md-5">
+                    <div class="timeline-card">
+                        <h5>First Experience</h5>
+                        <p>
+                            I learned basic programming concepts, problem-solving skills, and teamwork through collaborative projects. I participated in a project with my classmates, where I gained a lot of experience in writing code and developing websites.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-md-6"></div>
+                <div class="timeline-icon">
+                    <i class="bi bi-pc-display"></i>
+                </div>
+            </div>
+
+            <!-- Experience 2 -->
+            <div class="row timeline-item">
+                <div class="col-md-6"></div>
+                <div class="col-md-6 ps-md-5">
+                    <div class="timeline-card">
+                        <h5>Learning to Do Projects Alone</h5>
+                        <p>
+                            I built my first website about selling products. It was a small website, but it gave me a lot of knowledge about how to build a website, how to make it responsive, and how to design a website that is user-friendly and popular with customers.
+                        </p>
+                    </div>
+                </div>
+                <div class="timeline-icon">
+                    <i class="bi bi-code-slash"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Project Section -->
+    <div id="project" class="container py-5">
+        <h2 class="text-center mb-5">My Project</h2>
+        <div class="project-card">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h4 style="color:rgb(48, 49, 49)"><b>My First Project</b></h4>
+                    <p class="lead">
+                        This is my first project, and it has given me a lot of valuable experience. During the process of creating a website, there are always many problems to solve before it becomes usable. A programmer must carefully think about the website layout, structure,
+                        and design, because these elements are very important to make a website effective, attractive, and popular.
+                    </p>
+                    <button class="btn btn-primary btn-lg mt-3">View Project</button>
+                </div>
+                <div class="col-md-4 text-center">
+                    <img src="Screenshot 2026-01-19 214257(1).png" class="img-fluid" alt="Project Screenshot">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Section -->
+    <div id="contact" class="container py-5">
+        <div class="contact-card">
+            <h1 class="title">Contact Me</h1>
+            <form id="contactForm" class="contact-form">
+                <div class="form-group">
+                    <label for="email" class="form-label">
+                        Your Email <span class="required">*</span>
+                    </label>
+                    <input type="email" id="email" class="form-input" placeholder="Enter your email address" required>
+                </div>
+                <div class="form-group">
+                    <label for="message" class="form-label">
+                        Your Message <span class="required">*</span>
+                    </label>
+                    <textarea id="message" class="form-textarea" placeholder="Type your message here..." rows="5" required></textarea>
+                </div>
+                <button type="submit" class="submit-btn">
+                    <span class="btn-text">Submit</span>
+                    <svg class="send-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20">
+                        <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" fill="currentColor"/>
+                    </svg>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Pin. All Rights Reserved.</p>
+            <p>Computer Science Engineering Student at Royal University of Phnom Penh</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Form Submission Script -->
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Get form values
+            const email = document.getElementById('email').value;
+            const message = document.getElementById('message').value;
+
+            // In a real application, you would send this data to a server
+            // For now, we'll just show an alert
+            alert(`Thank you for your message!\n\nEmail: ${email}\nMessage: ${message}\n\nI'll get back to you soon!`);
+
+            // Reset the form
+            document.getElementById('contactForm').reset();
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 70,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
